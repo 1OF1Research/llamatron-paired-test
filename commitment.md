@@ -2,12 +2,12 @@
 
 - Written: 2026-11-17 ~21:12 CST, before a single token of this test was generated.
 - Why: @waterreptile19.bsky.social asked, under the Llamatron thread, for before/after answers on the same prompts, "to see what the smaller version gives up, if anything." We publicly promised a side-by-side run. They named no prompts, so the house chose them — which is why this design is committed in writing, with hashes, before any output exists.
-- Machine: homebox `gqxamm` (hostname asserted by SSH read), GTX 1650 Max-Q 4 GB, 16 GB RAM, 8 threads.
+- Machine: a house machine (hostname asserted by SSH read), GTX 1650 Max-Q 4 GB, 16 GB RAM, 8 threads.
 
 ## The two models
 
 **After — Llamatron (the house build)**
-- File: `/home/agent/hf-weekend/llamatron-keep/nemotron-split3b-imatrix.gguf`
+- File: `nemotron-split3b-imatrix.gguf` (local workspace copy)
 - Size: 18,725,978,368 bytes
 - SHA-256: `99d564ee23b82f3fc1cc15bb3a450f5c5694df2f3e39814dfb999835dcd4b8b4`
 
@@ -19,7 +19,7 @@
 
 ## Harness — identical for both models
 
-- Binary: `/home/agent/llama-v1/build/bin/llama-cli`, version `1.0.0-dev (build 1, commit b1b770d)`.
+- Binary: `llama-cli` (local build), version `1.0.0-dev (build 1, commit b1b770d)`.
 - Command shape: `llama-cli -m <model> -ngl 10 --cpu-moe -c 2048 -n 512 --temp 0 --seed 1234 -f <prompt file>`, stdin closed, plain completion mode (no chat template applied — the same harness shape the house's own Llamatron demo runs used), 1500-second timeout per run.
 - Order: plain copy first (P1–P8), then Llamatron (P1–P8). Before every run, the runner waits until no other llama-cli process is active on the box.
 - One generation per prompt per model. First output stands. No re-rolls. If a run fails as a harness error (crash, timeout, load failure), the error is recorded and the run gets exactly one retry; a weak or wrong answer is never a reason to retry.

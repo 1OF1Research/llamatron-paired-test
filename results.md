@@ -1,11 +1,11 @@
 # Paired before/after test — results
 
-Run 2026-11-17/18 on the homebox `gqxamm`, under commitment.md (written before any generation; SHA-256 `054d51486f65d2465fd59dffa03b0ae4d1b6cfbe1d3b39d638d2c8226f9e205b`).
+Run 2026-11-17/18 on the a house machine, under commitment.md (written before any generation; SHA-256 `054d51486f65d2465fd59dffa03b0ae4d1b6cfbe1d3b39d638d2c8226f9e205b`).
 Raw outputs: `raw/plain-p1..p8.out/.err` and `raw/llamatron-p1..p8.out/.err`, byte-for-byte as the harness produced them. `extracted/` holds reading copies with the harness banner removed — the raw files are the record.
 
 ## The pair
 
-- **Llamatron** — `/home/agent/hf-weekend/llamatron-keep/nemotron-split3b-imatrix.gguf`, 18,725,978,368 bytes, SHA-256 `99d564ee23b82f3fc1cc15bb3a450f5c5694df2f3e39814dfb999835dcd4b8b4`.
+- **Llamatron** — `nemotron-split3b-imatrix.gguf` (local workspace copy), 18,725,978,368 bytes, SHA-256 `99d564ee23b82f3fc1cc15bb3a450f5c5694df2f3e39814dfb999835dcd4b8b4`.
 - **Plain copy** — bartowski/nvidia_Nemotron-3-Nano-30B-A3B-GGUF, `nvidia_Nemotron-3-Nano-30B-A3B-Q3_K_M.gguf`, 18,987,122,912 bytes, SHA-256 verified against the repository's own metadata before the run: `1b282e9ddf8622bf318dd9fadcc76cea1bac8815fbbef5bd76581336ba3f27b0`. A standard plain 3-bit quant of the same stock model — no importance matrix, no cache repair. The card's own plain-copy file and the stock checkpoint are no longer on this machine (the checkpoint directory was removed earlier; only broken symlinks remain), so a fresh standard quant stands in, declared in the commitment before the run. This is the one substitution in the test, and it is a substitution of file, not of model or recipe class.
 
 ## Harness
